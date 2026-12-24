@@ -29,12 +29,16 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   if (url.origin !== location.origin) return;
 
-  /* audio: keep it forever once fetched, never pull it up front */
+  /* audio: keep it forever once fetched, never pull it up front.
+     A media element asks with a Range header, the server answers 206, and the
+     Cache API refuses to store a partial response - so ask for the whole file
+     once under a plain GET key and keep that. */
   if (url.pathname.indexOf('/audio/') >= 0) {
+    var key = new Request(url.origin + url.pathname);
     e.respondWith(
       caches.open(MEDIA).then((c) =>
-        c.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
-          if (res.ok) c.put(e.request, res.clone()).catch(() => {});
+        c.match(key).then((hit) => hit || fetch(key).then((res) => {
+          if (res.ok && res.status === 200) c.put(key, res.clone()).catch(() => {});
           return res;
         }))
       )
