@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
-
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d1a13">
@@ -273,14 +271,51 @@ html[dir="ltr"] .welcome-pill{font-size:10.5px}
 
 html[dir="ltr"] .tab{font-size:12.5px;padding:9px 5px}
 @media (max-width:380px){html[dir="ltr"] .tab{font-size:11px;padding:9px 3px}}
+
+/* ---- v33: per-day rows, the day panel, and the permission card ---- */
+.acard{grid-template-columns:auto 1fr auto}
+.acard .adays{border:1.5px solid #d8cfe8;background:#fff;color:#5C3896;font:inherit;
+  font-size:12.5px;font-weight:800;padding:6px 10px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.dayov{position:fixed;inset:0;background:rgba(30,20,60,.45);display:flex;align-items:flex-end;
+  justify-content:center;z-index:9998}
+.daycard{background:#fffdf7;width:100%;max-width:430px;max-height:88vh;overflow:auto;
+  border-radius:22px 22px 0 0;padding:16px 16px 22px;direction:rtl;box-shadow:0 -8px 30px rgba(60,40,10,.25)}
+.dayhead{font-size:17px;font-weight:900;color:#5C3896;text-align:center;margin:2px 0 12px}
+.preset{background:#f6f1ff;border:1.5px solid #e2d8f6;border-radius:16px;padding:10px 12px;margin-bottom:14px}
+.plab{font-size:12.5px;font-weight:800;color:#5C3896;line-height:1.6;margin-bottom:8px}
+.prow2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;
+  font-size:13px;font-weight:700;color:#4a3a6a}
+.prow2 input[type=time]{border:1.5px solid #d8cfe8;border-radius:12px;padding:6px 8px;font:inherit;
+  font-size:14px;color:#3a2a5a;background:#fff}
+.papply{width:100%;border:0;background:#5C3896;color:#fff;font:inherit;font-weight:900;font-size:14px;
+  padding:10px;border-radius:999px;cursor:pointer}
+.drow{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid #efe8da}
+.drow:last-child{border-bottom:0}
+.drow .dname{flex:1;font-size:14.5px;font-weight:800;color:#4a3a6a}
+.drow.on .dname{color:#5C3896}
+.drow input[type=time]{border:1.5px solid #d8cfe8;border-radius:12px;padding:6px 8px;font:inherit;
+  font-size:14px;color:#3a2a5a;background:#fff}
+.daydone{width:100%;margin-top:14px;border:0;background:#5C3896;color:#fff;font:inherit;font-weight:900;
+  font-size:15px;padding:12px;border-radius:999px;cursor:pointer}
+.permcard{margin:14px 2px 4px;border:1.5px solid #f0d9b8;background:#fffaf0;border-radius:18px;padding:12px 14px}
+.phead{font-size:13.5px;font-weight:900;color:#8a5a12;margin-bottom:8px}
+.prow{padding:8px 0;border-bottom:1px solid #f2e6cf}
+.prow:last-child{border-bottom:0}
+.plabel{font-size:13.5px;font-weight:900;color:#7a4a10}
+.pwhy{font-size:12.5px;line-height:1.7;color:#6b5a3e;margin-top:2px}
+.pbtn{margin-top:8px;border:0;background:#b4700f;color:#fff;font:inherit;font-weight:900;font-size:13px;
+  padding:9px 14px;border-radius:999px;cursor:pointer}
+.pnote{font-size:12px;color:#8a6a3a;margin-top:6px}
 </style>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#5C3896">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="أذكاري">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<link rel="stylesheet" href="dl.css">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="الأذكار">
+<meta name="application-name" content="الأذكار">
+<meta name="robots" content="noindex, nofollow, noarchive">
 </head>
 <body>
 <script>
@@ -338,8 +373,14 @@ function N(x){ return (document.documentElement.lang === 'en') ? String(x) : ar(
       <button class="mini" id="wakebtn">خلّي الشاشة صاحية</button>
     </div>
     <div class="acards" id="acards"></div>
-    <p class="ahint" id="ahint">لو التطبيق مفتوح والشاشة صاحية، هيشتغل لوحده في الميعاد.
-    ولو الموبايل مقفول، اضبطي منبّه الموبايل؛ وأول ما تفتحي التطبيق بعد المنبّه هيبدأ لوحده.</p>
+    <div id="travelbox"></div>
+    <p class="ahint" id="ahint">المنبّه بيشتغل والتطبيق مقفول، وبيشغّل الأذكار بصوتها في الميعاد.
+    اضغطي «كل يوم» جنب كل أذكار تختاري كل يوم لوحده، أو الوقت اللي يناسبك.</p>
+  </section>
+  <section class="permcard" id="permcard" style="display:none">
+    <div class="phead">صلاحيات محتاجة عشان المنبّه يجي في ميعاده</div>
+    <div id="permrows"></div>
+    <div class="pnote" id="pnote"></div>
   </section>
   <div class="player">
     <div class="rec"><b id="reciter">—</b><span id="alabel"></span></div>
@@ -468,7 +509,7 @@ function pickVoice(i){
   }
 }
 
-function audioUrl(id){ return 'audio/' + id + '.m4a'; }
+function audioUrl(id){ return 'audio/' + id + '.ogg'; }
 
 function setChapter(id, keepAudio){
   document.getElementById("appbody").style.display = "block";
@@ -668,6 +709,30 @@ setChapter(cur, false);
 
 /* ---------------- scheduled start ---------------- */
 if(!state.sched) state.sched = {morning:{on:false,time:"07:00"}, evening:{on:false,time:"17:00"}, sleep:{on:false,time:"21:30"}};
+/* v33: one time per weekday. 0 = الأحد … 6 = السبت. Seeded from the single time she
+   already has, so nothing changes until she edits a day. */
+function dayList(s){
+  if(!s.days || !s.days.length) s.days = [];
+  while(s.days.length < 7) s.days.push({time: s.time || "07:00", on: !!s.on});
+  return s.days;
+}
+function dayName(d){ return ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"][d] || ""; }
+function anyOn(s){ return dayList(s).some(function(e){ return !!e.on; }); }
+function nextEnabled(s){
+  const now = Date.now();
+  const days = dayList(s);
+  for(let k=0;k<8;k++){
+    const d = new Date(); d.setDate(d.getDate()+k);
+    const e = days[d.getDay()];
+    if(!e || !e.on) continue;
+    const p = String(e.time || "07:00").split(":").map(Number);
+    const t = new Date(d); t.setHours(p[0]||0, p[1]||0, 0, 0);
+    if(t.getTime() > now) return t.getTime();
+  }
+  return null;
+}
+function hm(t){ return String(t || "07:00"); }
+
 if(!state.fired) state.fired = {};
 const NAMES = {morning:"الصباح", evening:"المساء", sleep:"النوم"};
 const ICON_SUN = '<svg viewBox="0 0 24 24" width="54" height="54" fill="none" stroke="#f0d59b" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.6M12 19v2.6M2.4 12H5M19 12h2.6M5.2 5.2l1.9 1.9M16.9 16.9l1.9 1.9M18.8 5.2l-1.9 1.9M7.1 16.9l-1.9 1.9"/></svg>', ICON_DUSK = '<svg viewBox="0 0 24 24" width="54" height="54" fill="none" stroke="#f0d59b" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13.5" r="3.6"/><path d="M12 3.2v2.2M3.4 13.5H1.4M22.6 13.5h-2M5.8 7.2l1.6 1.6M18.2 7.2l-1.6 1.6M2 19.4h20"/></svg>', ICON_MOON = '<svg viewBox="0 0 24 24" width="54" height="54" fill="none" stroke="#f0d59b" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.6A8.6 8.6 0 0 1 9.4 4 8.6 8.6 0 1 0 20 14.6z"/></svg>';
@@ -690,22 +755,95 @@ function human(ms){
   return ar(m) + " دقيقة";
 }
 function buildAlarm(){
-  ACARDS.innerHTML = "";
+  /* only our own rows: the car-ride row lives in #travelbox and must survive every redraw */
+  Array.prototype.slice.call(ACARDS.querySelectorAll('.acard')).forEach(function(el){
+    if (el.parentNode) el.parentNode.removeChild(el);
+  });
   DATA.chapters.filter(c=>c.sched !== false).forEach(c=>{
     const s = state.sched[c.id];
+    const days = dayList(s);
+    const onDays = days.filter(function(e){ return !!e.on; }).length;
     const d = document.createElement("div");
-    d.className = "acard" + (s.on ? " on" : "");
+    d.className = "acard" + (onDays ? " on" : "");
     d.innerHTML = '<span class="aname">'+NAMES[c.id]+'</span>'
-      + '<input type="time" value="'+s.time+'">'
-      + '<label class="sw"><input type="checkbox" '+(s.on?"checked":"")+'><i></i></label>'
+      + '<button class="adays" type="button">'
+      + (onDays === 0 ? 'اختاري الأيام' : (onDays === 7 ? 'كل يوم' : ar(onDays) + ' أيام'))
+      + '</button>'
+      + '<label class="sw"><input type="checkbox" '+(onDays?"checked":"")+'><i></i></label>'
       + '<div class="acount" id="cnt-'+c.id+'"></div>';
     const cb = d.querySelector("input[type=checkbox]");
-    const tm = d.querySelector("input[type=time]");
-    cb.onchange = ()=>{ state.sched[c.id].on = cb.checked; save(); prime(); buildAlarm(); };
-    tm.onchange = ()=>{ state.sched[c.id].time = tm.value || "07:00"; state.sched[c.id].on = true; save(); prime(); buildAlarm(); };
+    const db = d.querySelector(".adays");
+    cb.onchange = ()=>{
+      const on = cb.checked;
+      dayList(s).forEach(function(e){ e.on = on; });
+      s.on = on; save(); buildAlarm();
+    };
+    db.onclick = ()=> openDays(c.id);
     ACARDS.appendChild(d);
   });
   tick();
+}
+
+/* The per-day panel: seven rows, a time and a switch each, and the preset she asked
+   for at the top — same time Sunday to Thursday, a different time Friday and Saturday. */
+let dayOpen = null;
+function openDays(id){
+  closeDays();
+  dayOpen = id;
+  const s = state.sched[id];
+  const days = dayList(s);
+  const ov = document.createElement("div");
+  ov.id = "dayov";
+  ov.className = "dayov";
+  ov.innerHTML =
+    '<div class="daycard">'
+    + '<div class="dayhead">أيام ' + NAMES[id] + '</div>'
+    + '<div class="preset">'
+    +   '<div class="plab">زي بعض من الأحد للخميس، ووقت تاني الجمعة والسبت</div>'
+    +   '<div class="prow2"><span>الأحد — الخميس</span><input type="time" id="p1"></div>'
+    +   '<div class="prow2"><span>الجمعة والسبت</span><input type="time" id="p2"></div>'
+    +   '<button class="papply" type="button">طبّق على الأيام</button>'
+    + '</div>'
+    + '<div class="dayrows" id="dayrows"></div>'
+    + '<button class="daydone" type="button">تم</button>'
+    + '</div>';
+  document.body.appendChild(ov);
+  const rows = ov.querySelector("#dayrows");
+  function paintRows(){
+    rows.innerHTML = "";
+    days.forEach(function(e, d){
+      const r = document.createElement("div");
+      r.className = "drow" + (e.on ? " on" : "");
+      r.innerHTML = '<span class="dname">' + dayName(d) + '</span>'
+        + '<input type="time" value="' + hm(e.time) + '">'
+        + '<label class="sw"><input type="checkbox" ' + (e.on ? "checked" : "") + '><i></i></label>';
+      const tm = r.querySelector('input[type=time]');
+      const cb = r.querySelector('input[type=checkbox]');
+      tm.onchange = function(){ e.time = tm.value || "07:00"; e.on = true; syncHead(); save(); paintRows(); };
+      cb.onchange = function(){ e.on = cb.checked; syncHead(); save(); paintRows(); };
+      rows.appendChild(r);
+    });
+  }
+  function syncHead(){
+    s.time = days[0].time;
+    s.on = anyOn(s);
+    save();
+  }
+  const p1 = ov.querySelector("#p1"), p2 = ov.querySelector("#p2");
+  p1.value = hm(days[0].time);
+  p2.value = hm(days[5].time);
+  ov.querySelector(".papply").onclick = function(){
+    for(let d=0; d<7; d++){ days[d].time = (d <= 4 ? p1.value : p2.value) || "07:00"; days[d].on = true; }
+    syncHead(); paintRows(); buildAlarm();
+  };
+  ov.querySelector(".daydone").onclick = function(){ syncHead(); closeDays(); buildAlarm(); };
+  ov.onclick = function(ev){ if(ev.target === ov) { syncHead(); closeDays(); buildAlarm(); } };
+  paintRows();
+}
+function closeDays(){
+  const ov = document.getElementById("dayov");
+  if(ov && ov.parentNode) ov.parentNode.removeChild(ov);
+  dayOpen = null;
 }
 let firing = false;
 function fire(id){
@@ -723,18 +861,22 @@ function fire(id){
 }
 function tick(){
   const now = Date.now();
+  const today = new Date().getDay();
   DATA.chapters.filter(c=>c.sched !== false).forEach(c=>{
     const s = state.sched[c.id];
+    const days = dayList(s);
     const el = document.getElementById("cnt-"+c.id);
     if(!el) return;
-    if(!s.on){ el.textContent = T("off"); return; }
-    const t = todayAt(s.time).getTime();
-    const passed = now >= t && (now - t) < 6*3600000;
+    if(!anyOn(s)){ el.textContent = T("off"); return; }
+    const e = days[today];
+    const t = e ? todayAt(e.time).getTime() : 0;
+    const passed = !!e && e.on && now >= t && (now - t) < 6*3600000;
     if(passed && state.fired[c.id] !== dayKey()){
       el.textContent = T("now");
       fire(c.id);
     } else {
-      el.textContent = T("after") + human(nextAt(s.time).getTime() - now);
+      const nx = nextEnabled(s);
+      el.textContent = nx ? T("after") + human(nx - now) : T("off");
     }
   });
 }
@@ -997,7 +1139,8 @@ if(location.search.indexOf("probe") >= 0){
     try{
       for(var i=0;i<IDS.length;i++){
         var s = state.sched[IDS[i]];
-        out.push(IDS[i] + '|' + (s.time || '') + '|' + (s.on ? '1' : '0'));
+        out.push(IDS[i] + '|' + (s.time || '') + '|' + (s.on ? '1' : '0') + '|'
+          + dayList(s).map(function(e){ return (e.time || '') + (e.on ? '1' : '0'); }).join(','));
       }
     }catch(e){ return ''; }
     return out.join(';');
@@ -1013,6 +1156,7 @@ if(location.search.indexOf("probe") >= 0){
         var s = state.sched[IDS[i]];
         if(!s) continue;
         b.setReminder(IDS[i], String(s.time || ''), !!s.on);
+        try{ if(b.setReminderDays) b.setReminderDays(IDS[i], JSON.stringify(dayList(s))); }catch(e){}
       }catch(e){}
     }
   }
@@ -1068,7 +1212,7 @@ if(location.search.indexOf("probe") >= 0){
       'color:#b4232a;font-weight:800;margin-top:6px;line-height:1.5';
     credit.parentNode.insertBefore(errline, line.nextSibling);
     function ver(){
-      var bb = b(), v = 'v1-adhkar 1.32 (iOS)';
+      var bb = b(), v = 'web';
       if (bb && bb.nativeVersion) { try { v = bb.nativeVersion(); } catch(e){} }
       line.textContent = v;
       try {
@@ -1252,8 +1396,8 @@ if(location.search.indexOf("probe") >= 0){
 
   var tries = 0;
   function build() {
-    var cards = document.getElementById('acards');
-    if (!cards || !cards.children.length) {
+    var box = document.getElementById('travelbox');
+    if (!box) {
       if (tries++ < 40) setTimeout(build, 100);
       return;
     }
@@ -1283,7 +1427,7 @@ if(location.search.indexOf("probe") >= 0){
     row.appendChild(clock);
     row.appendChild(sw);
     row.appendChild(hint);
-    cards.appendChild(row);
+    box.appendChild(row);
 
     function state() {
       var on = false, t = '07:30';
@@ -1405,7 +1549,7 @@ if(location.search.indexOf("probe") >= 0){
    and الشيخ الشعراوي (his own 23 composed duas, each labelled by its own opening words).
    A new voice is data: add it to VOICES, give its rows a "v", and it appears in the filter. */
 (function () {
-  var D = {"voices": [{"id": "durayhim", "name": "حمد الدريهم"}, {"id": "sharawi", "name": "الشعراوي"}], "groups": [{"id": "g1", "name": "أدعية من القرآن والذكر", "v": "durayhim"}, {"id": "g2", "name": "أدعية الاستغفار", "v": "durayhim"}, {"id": "g3", "name": "الأدعية النبوية المحبوبة", "v": "durayhim"}, {"id": "g4", "name": "أدعية الشيخ الشعراوي", "v": "sharawi"}], "rows": [{"f": "021.m4a", "g": "g1", "t": "دعاء الجلسة بين السجدتين", "s": "رب اغفر لي رب اغفر لي", "d": "0:21", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "054.m4a", "g": "g1", "t": "دعاء من أصيب بمصيبة", "s": "إنا لله وإنا إليه راجعون", "d": "0:14", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "063.m4a", "g": "g1", "t": "دعاء الرعد", "s": "سبحان الذي يسبح الرعد بحمده والملائكة من خيفته", "d": "0:09", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "096.m4a", "g": "g1", "t": "دعاء الركوب", "s": "بسم الله والحمد لله، سبحان الذي سخر لنا هذا وما كنا له مقرنين", "d": "0:42", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "118.m4a", "g": "g1", "t": "الدعاء بين الركن اليماني والحجر الأسود", "s": "ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار", "d": "0:11", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "062.m4a", "g": "g1", "t": "دعاء الريح", "s": "اللهم إني أسألك خيرها وخير ما فيها وخير ما أرسلت به", "d": "0:27", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "065.m4a", "g": "g1", "t": "الدعاء إذا نزل المطر", "s": "اللهم صيبا نافعا", "d": "0:05", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "011.m4a", "g": "g1", "t": "الذكر عند الخروج من المنزل", "s": "بسم الله توكلت على الله ولا حول ولا قوة إلا بالله", "d": "0:30", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "130.m4a", "g": "g2", "t": "الاستغفار والتوبة", "s": "أستغفر الله وأتوب إليه", "d": "1:19", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "086.m4a", "g": "g2", "t": "كفارة المجلس", "s": "سبحانك اللهم وبحمدك، أشهد أن لا إله إلا أنت أستغفرك وأتوب إليك", "d": "0:12", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "041.m4a", "g": "g2", "t": "دعاء من أصابه شك في الإيمان", "s": "آمنت بالله ورسله", "d": "0:17", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "115.m4a", "g": "g2", "t": "ما يقوله إذا زُكّي", "s": "اللهم لا تؤاخذني بما يقولون واغفر لي ما لا يعلمون", "d": "0:15", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "093.m4a", "g": "g2", "t": "دعاء الخوف من الشرك", "s": "اللهم إني أعوذ بك أن أشرك بك وأنا أعلم", "d": "0:11", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "043.m4a", "g": "g2", "t": "دعاء الوسوسة في الصلاة والقراءة", "s": "أعوذ بالله من الشيطان الرجيم", "d": "0:10", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "026.m4a", "g": "g2", "t": "أذكار بعد السلام من الصلاة", "s": "اللهم أنت السلام ومنك السلام تباركت يا ذا الجلال والإكرام", "d": "4:50", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "052.m4a", "g": "g2", "t": "دعاء المريض الذي يئس من حياته", "s": "اللهم اغفر لي وارحمني وألحقني بالرفيق الأعلى", "d": "1:00", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "036.m4a", "g": "g3", "t": "دعاء الكرب", "s": "لا إله إلا الله العظيم الحليم", "d": "0:58", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "042.m4a", "g": "g3", "t": "دعاء قضاء الدين", "s": "اللهم اكفني بحلالك عن حرامك", "d": "0:29", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "044.m4a", "g": "g3", "t": "دعاء من استصعب عليه أمر", "s": "اللهم لا سهل إلا ما جعلته سهلا", "d": "0:11", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "037.m4a", "g": "g3", "t": "دعاء لقاء العدو وذي السلطان", "s": "اللهم إنا نجعلك في نحورهم", "d": "0:29", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "050.m4a", "g": "g3", "t": "الدعاء للمريض في عيادته", "s": "أسأل الله العظيم رب العرش العظيم أن يشفيك", "d": "0:07", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "049.m4a", "g": "g3", "t": "ما يُعوَّذ به الأولاد", "s": "أعيذكما بكلمات الله التامة من كل شيطان وهامة", "d": "0:12", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "040.m4a", "g": "g3", "t": "ما يقول من خاف قوما", "s": "اللهم اكفنيهم بما شئت", "d": "0:03", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "sh01.m4a", "g": "g4", "t": "اللهم إني أعوذ بك من علم لا ينفع ومن قلب لا يخشع", "s": "", "d": "1:24", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh02.m4a", "g": "g4", "t": "اللهم اني اسالك ان تجعل ما وهبتنا مما نحب معونه لنا", "s": "", "d": "0:45", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh03.m4a", "g": "g4", "t": "اللهم اغنا برحمتك عن رحمه من سواك واجعل نعمتك علينا", "s": "", "d": "1:00", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh04.m4a", "g": "g4", "t": "اللهم إني أصبحت وأمسيت أشهدك وأشهد ملائكتك وحملة", "s": "", "d": "1:27", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh05.m4a", "g": "g4", "t": "اللهم إني عبدك وابن عبدك وابن أمتك", "s": "", "d": "1:17", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh06.m4a", "g": "g4", "t": "اللهم أنت ربي لا إله إلا أنت عليك توكلت وأنت رب", "s": "", "d": "1:12", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh07.m4a", "g": "g4", "t": "اللهم أنت ربي لا إله إلا أنت خلقتني وأنا عبدك وأنا", "s": "", "d": "1:37", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh08.m4a", "g": "g4", "t": "اللهم أنت القوي", "s": "", "d": "0:44", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh09.m4a", "g": "g4", "t": "اللهم إنك الشفيع الأعلى بعد شفاعة من تأذن له", "s": "", "d": "0:38", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh10.m4a", "g": "g4", "t": "اللهم انا لا نخلو عن نظرك طرفة عين فارزقنا الحياء", "s": "", "d": "1:00", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh11.m4a", "g": "g4", "t": "اللهم يا حسيب وكفى بك حسيبا", "s": "", "d": "1:01", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh12.m4a", "g": "g4", "t": "اللهم أنت الجامع المانع", "s": "", "d": "0:46", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh13.m4a", "g": "g4", "t": "اللهم يا مقيت لمادتنا بالغذاء", "s": "", "d": "0:45", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh14.m4a", "g": "g4", "t": "اللهم يا واجب الوجود وبك كل موجود", "s": "", "d": "0:51", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh15.m4a", "g": "g4", "t": "اللهم إني أعلم أني عاصيك ولكني أحب من يطيعك فاجعل", "s": "", "d": "0:50", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh16.m4a", "g": "g4", "t": "اللهم ان في سترك لعيوبنا وفي امر عبادك بالستر علينا", "s": "", "d": "0:44", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh17.m4a", "g": "g4", "t": "اللهم إنا ندعوك ضراعة نداء وذل احتماء", "s": "", "d": "0:55", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh18.m4a", "g": "g4", "t": "اللهم إني أسألك أن تبسط لساني بشكر النعمة منك", "s": "", "d": "0:42", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh19.m4a", "g": "g4", "t": "اللهم اني اسألك يا حي صفه ذاتك ويا محيي صفه افعالك", "s": "", "d": "1:20", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh20.m4a", "g": "g4", "t": "اللهم اني ادعوك بما دعاك به يوسف عليه السلام", "s": "", "d": "1:02", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh21.m4a", "g": "g4", "t": "اللهم اني ادعوك بما دعاك به اولو العزم من الرسل", "s": "", "d": "0:58", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh22.m4a", "g": "g4", "t": "اللهم صفاء أرواحنا في استقباله وسيلة للإجابة في كل", "s": "", "d": "1:41", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh23.m4a", "g": "g4", "t": "اللهم رب هذه الدعوة التامة والصلاة القائمة آت سيدنا", "s": "", "d": "1:08", "v": "sharawi", "vn": "الشيخ الشعراوي"}]};
+  var D = {"voices": [{"id": "durayhim", "name": "حمد الدريهم"}, {"id": "sharawi", "name": "الشعراوي"}], "groups": [{"id": "g1", "name": "أدعية من القرآن والذكر", "v": "durayhim"}, {"id": "g2", "name": "أدعية الاستغفار", "v": "durayhim"}, {"id": "g3", "name": "الأدعية النبوية المحبوبة", "v": "durayhim"}, {"id": "g4", "name": "أدعية الشيخ الشعراوي", "v": "sharawi"}], "rows": [{"f": "021.ogg", "g": "g1", "t": "دعاء الجلسة بين السجدتين", "s": "رب اغفر لي رب اغفر لي", "d": "0:21", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "054.ogg", "g": "g1", "t": "دعاء من أصيب بمصيبة", "s": "إنا لله وإنا إليه راجعون", "d": "0:14", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "063.ogg", "g": "g1", "t": "دعاء الرعد", "s": "سبحان الذي يسبح الرعد بحمده والملائكة من خيفته", "d": "0:09", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "096.ogg", "g": "g1", "t": "دعاء الركوب", "s": "بسم الله والحمد لله، سبحان الذي سخر لنا هذا وما كنا له مقرنين", "d": "0:42", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "118.ogg", "g": "g1", "t": "الدعاء بين الركن اليماني والحجر الأسود", "s": "ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار", "d": "0:11", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "062.ogg", "g": "g1", "t": "دعاء الريح", "s": "اللهم إني أسألك خيرها وخير ما فيها وخير ما أرسلت به", "d": "0:27", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "065.ogg", "g": "g1", "t": "الدعاء إذا نزل المطر", "s": "اللهم صيبا نافعا", "d": "0:05", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "011.ogg", "g": "g1", "t": "الذكر عند الخروج من المنزل", "s": "بسم الله توكلت على الله ولا حول ولا قوة إلا بالله", "d": "0:30", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "130.ogg", "g": "g2", "t": "الاستغفار والتوبة", "s": "أستغفر الله وأتوب إليه", "d": "1:19", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "086.ogg", "g": "g2", "t": "كفارة المجلس", "s": "سبحانك اللهم وبحمدك، أشهد أن لا إله إلا أنت أستغفرك وأتوب إليك", "d": "0:12", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "041.ogg", "g": "g2", "t": "دعاء من أصابه شك في الإيمان", "s": "آمنت بالله ورسله", "d": "0:17", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "115.ogg", "g": "g2", "t": "ما يقوله إذا زُكّي", "s": "اللهم لا تؤاخذني بما يقولون واغفر لي ما لا يعلمون", "d": "0:15", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "093.ogg", "g": "g2", "t": "دعاء الخوف من الشرك", "s": "اللهم إني أعوذ بك أن أشرك بك وأنا أعلم", "d": "0:11", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "043.ogg", "g": "g2", "t": "دعاء الوسوسة في الصلاة والقراءة", "s": "أعوذ بالله من الشيطان الرجيم", "d": "0:10", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "026.ogg", "g": "g2", "t": "أذكار بعد السلام من الصلاة", "s": "اللهم أنت السلام ومنك السلام تباركت يا ذا الجلال والإكرام", "d": "4:50", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "052.ogg", "g": "g2", "t": "دعاء المريض الذي يئس من حياته", "s": "اللهم اغفر لي وارحمني وألحقني بالرفيق الأعلى", "d": "1:00", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "036.ogg", "g": "g3", "t": "دعاء الكرب", "s": "لا إله إلا الله العظيم الحليم", "d": "0:58", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "042.ogg", "g": "g3", "t": "دعاء قضاء الدين", "s": "اللهم اكفني بحلالك عن حرامك", "d": "0:29", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "044.ogg", "g": "g3", "t": "دعاء من استصعب عليه أمر", "s": "اللهم لا سهل إلا ما جعلته سهلا", "d": "0:11", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "037.ogg", "g": "g3", "t": "دعاء لقاء العدو وذي السلطان", "s": "اللهم إنا نجعلك في نحورهم", "d": "0:29", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "050.ogg", "g": "g3", "t": "الدعاء للمريض في عيادته", "s": "أسأل الله العظيم رب العرش العظيم أن يشفيك", "d": "0:07", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "049.ogg", "g": "g3", "t": "ما يُعوَّذ به الأولاد", "s": "أعيذكما بكلمات الله التامة من كل شيطان وهامة", "d": "0:12", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "040.ogg", "g": "g3", "t": "ما يقول من خاف قوما", "s": "اللهم اكفنيهم بما شئت", "d": "0:03", "v": "durayhim", "vn": "حمد الدريهم"}, {"f": "sh01.ogg", "g": "g4", "t": "اللهم إني أعوذ بك من علم لا ينفع ومن قلب لا يخشع", "s": "", "d": "1:24", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh02.ogg", "g": "g4", "t": "اللهم اني اسالك ان تجعل ما وهبتنا مما نحب معونه لنا", "s": "", "d": "0:45", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh03.ogg", "g": "g4", "t": "اللهم اغنا برحمتك عن رحمه من سواك واجعل نعمتك علينا", "s": "", "d": "1:00", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh04.ogg", "g": "g4", "t": "اللهم إني أصبحت وأمسيت أشهدك وأشهد ملائكتك وحملة", "s": "", "d": "1:27", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh05.ogg", "g": "g4", "t": "اللهم إني عبدك وابن عبدك وابن أمتك", "s": "", "d": "1:17", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh06.ogg", "g": "g4", "t": "اللهم أنت ربي لا إله إلا أنت عليك توكلت وأنت رب", "s": "", "d": "1:12", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh07.ogg", "g": "g4", "t": "اللهم أنت ربي لا إله إلا أنت خلقتني وأنا عبدك وأنا", "s": "", "d": "1:37", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh08.ogg", "g": "g4", "t": "اللهم أنت القوي", "s": "", "d": "0:44", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh09.ogg", "g": "g4", "t": "اللهم إنك الشفيع الأعلى بعد شفاعة من تأذن له", "s": "", "d": "0:38", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh10.ogg", "g": "g4", "t": "اللهم انا لا نخلو عن نظرك طرفة عين فارزقنا الحياء", "s": "", "d": "1:00", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh11.ogg", "g": "g4", "t": "اللهم يا حسيب وكفى بك حسيبا", "s": "", "d": "1:01", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh12.ogg", "g": "g4", "t": "اللهم أنت الجامع المانع", "s": "", "d": "0:46", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh13.ogg", "g": "g4", "t": "اللهم يا مقيت لمادتنا بالغذاء", "s": "", "d": "0:45", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh14.ogg", "g": "g4", "t": "اللهم يا واجب الوجود وبك كل موجود", "s": "", "d": "0:51", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh15.ogg", "g": "g4", "t": "اللهم إني أعلم أني عاصيك ولكني أحب من يطيعك فاجعل", "s": "", "d": "0:50", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh16.ogg", "g": "g4", "t": "اللهم ان في سترك لعيوبنا وفي امر عبادك بالستر علينا", "s": "", "d": "0:44", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh17.ogg", "g": "g4", "t": "اللهم إنا ندعوك ضراعة نداء وذل احتماء", "s": "", "d": "0:55", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh18.ogg", "g": "g4", "t": "اللهم إني أسألك أن تبسط لساني بشكر النعمة منك", "s": "", "d": "0:42", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh19.ogg", "g": "g4", "t": "اللهم اني اسألك يا حي صفه ذاتك ويا محيي صفه افعالك", "s": "", "d": "1:20", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh20.ogg", "g": "g4", "t": "اللهم اني ادعوك بما دعاك به يوسف عليه السلام", "s": "", "d": "1:02", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh21.ogg", "g": "g4", "t": "اللهم اني ادعوك بما دعاك به اولو العزم من الرسل", "s": "", "d": "0:58", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh22.ogg", "g": "g4", "t": "اللهم صفاء أرواحنا في استقباله وسيلة للإجابة في كل", "s": "", "d": "1:41", "v": "sharawi", "vn": "الشيخ الشعراوي"}, {"f": "sh23.ogg", "g": "g4", "t": "اللهم رب هذه الدعوة التامة والصلاة القائمة آت سيدنا", "s": "", "d": "1:08", "v": "sharawi", "vn": "الشيخ الشعراوي"}]};
   var tabs = document.getElementById('tabs');
   var main = document.querySelector('main');
   if (!tabs || !main || document.getElementById('duatab')) return;
@@ -1696,7 +1840,7 @@ if(location.search.indexOf("probe") >= 0){
 
     var au = document.createElement('audio');
     au.preload = 'none';
-    au.src = 'audio/travel_rukub.m4a';
+    au.src = 'audio/travel_rukub.ogg';
     row.appendChild(au);
 
     play.onclick = function () {
@@ -1713,6 +1857,68 @@ if(location.search.indexOf("probe") >= 0){
   build();
 })();
 </script>
-<script src="dl.js"></script>
+
+<script>
+/* v33: the permissions the alarm really needs, in plain Arabic, checked every time the
+   app comes back to the front. The card only appears when something is actually off. */
+(function(){
+  var n = (typeof AdhkarNative !== 'undefined' && AdhkarNative) ? AdhkarNative : null;
+  if(!n || !n.perms) return;
+  var card = document.getElementById('permcard');
+  var rows = document.getElementById('permrows');
+  var note = document.getElementById('pnote');
+  if(!card || !rows) return;
+
+  function row(label, why, actionLabel, action){
+    var d = document.createElement('div');
+    d.className = 'prow';
+    d.innerHTML = '<div class="plabel"></div><div class="pwhy"></div>';
+    d.querySelector('.plabel').textContent = label;
+    d.querySelector('.pwhy').textContent = why;
+    var b = document.createElement('button');
+    b.className = 'pbtn'; b.type = 'button'; b.textContent = actionLabel;
+    b.onclick = function(){ try{ action(); }catch(e){} };
+    d.appendChild(b);
+    rows.appendChild(d);
+  }
+
+  function refresh(){
+    var st;
+    try { st = JSON.parse(n.perms()); } catch(e){ return; }
+    rows.innerHTML = '';
+    var bad = 0;
+    if(st.notif !== 'ok' && st.notif !== 'na'){
+      bad++;
+      row('الإشعارات', 'من غير إذن الإشعارات مش هتعرفي إن الأذكار شغالة في الميعاد.',
+          'اسمحي بالإشعارات', function(){ n.askNotif(); });
+    }
+    if(st.exact !== 'ok' && st.exact !== 'na'){
+      bad++;
+      row('المنبّه في ميعاده بالظبط', 'من غير إذن «المنبّهات والتذكيرات» الموبايل ممكن يأخّر المنبّه نص ساعة أو أكتر.',
+          'افتحي الإعداد', function(){ n.openExact(); });
+    }
+    if(st.battery !== 'ok' && st.battery !== 'na'){
+      bad++;
+      row('توفير البطارية', 'لو التطبيق تحت توفير البطارية، الموبايل ممكن يقفله والمنبّه ميجيش خالص.',
+          'استثني التطبيق', function(){ n.openBattery(); });
+    }
+    card.style.display = bad ? 'block' : 'none';
+    note.textContent = bad ? 'المنبّه ممكن يشتغل من غيرها، بس مش مضمون.' : '';
+  }
+
+  window.__permRefresh = refresh;
+  refresh();
+  setInterval(refresh, 4000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) refresh(); });
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+</script>
+<script src="netstate.js"></script>
+<script>
+</script>
 </body>
 </html>
